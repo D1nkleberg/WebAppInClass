@@ -4,4 +4,13 @@ class Assignment < ApplicationRecord
 
   validates_presence_of :title
 
+  before_create :set_sort_order
+
+  private
+
+  def set_sort_order
+    max = course.assignments.pluck(:sort_index).max
+    self.sort_index = max + 1
+  end
+
 end
