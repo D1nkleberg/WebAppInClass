@@ -120,7 +120,9 @@ document.addEventListener("hidden.bs.modal", (event) => {
 });
 
 document.addEventListener("submit", (event) => {
-  event.preventDefault();
+  if (event.target.id == "assignment-form") {
+    event.preventDefault();
 
-  submitAssignmentForm();
+    submitAssignmentForm();
+  };
 });
