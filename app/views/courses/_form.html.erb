@@ -21,6 +21,16 @@
     <%= form.collection_select :department_id, Department.all, :id, :name, {}, :class => "form-select" %>
   </div>
 
+  <div class="mb-3">
+    <%= form.label :syllabus, :class => "form-label" %>
+    <%= form.file_field :syllabus, :class => "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :logo, :class => "form-label" %>
+    <%= form.file_field :logo, :class => "form-control" %>
+  </div>
+
   <div>
     <%= form.submit :class => "btn btn-primary" %>
     <% if course.persisted? %>

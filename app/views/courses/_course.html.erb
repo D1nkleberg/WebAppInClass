@@ -5,6 +5,14 @@
   </div>
 
   <div>
+    <%= image_tag(course.logo) if course.logo.attached? %>
+  </div>
+
+  <div>
+    <%= link_to "Syllabus", rails_blob_path(course.syllabus) %>
+  </div>
+
+  <div>
     <strong>Department:</strong>
     <%= link_to course.department.name, department_path(course.department) %>
 
