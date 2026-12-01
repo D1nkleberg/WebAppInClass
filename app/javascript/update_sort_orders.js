@@ -2,8 +2,10 @@ import Sortable from "sortablejs"
 
 function submitSortOrders() {
   const json = getJson();
+  const tbody = document.querySelector("#assignments");
+  const url = tbody.getAttribute("data-sort-order-url");
 
-  fetch("/courses/2/assignments/update_sort_order", {
+  fetch(url, {
     method: "PATCH",
     body: json,
     headers: {

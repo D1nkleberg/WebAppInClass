@@ -15,7 +15,7 @@
     </tr>
   </thead>
 
-  <tbody id="assignments">
+  <tbody id="assignments" data-sort-order-url="<%= update_sort_order_course_assignments_path(@course) %>">
     <% @assignments.each do |assignment| %>
       <%= render assignment %>
     <% end %>
