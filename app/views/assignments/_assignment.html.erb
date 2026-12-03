@@ -9,7 +9,7 @@
   <td><%= assignment.due_date %></td>
   <td class="status"><%= assignment.published? %></td>
   <td>
-    <%= check_box_tag "published_#{assignment.id}", :class => "publish-check-box" %>
+    <%= check_box_tag "published_#{assignment.id}", :class => "publish-check-box", :checked => assignment.published? %>
     <%= button_tag "Publish", :id => "publish_#{assignment.id}", :class => "publish-button" %>
     <%= button_tag "Unpublish", :id => "unpublish_#{assignment.id}", :class => "unpublish-button" %>
   </td>
