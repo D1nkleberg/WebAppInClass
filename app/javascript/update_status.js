@@ -10,6 +10,7 @@ function enableCheckBox(id) {
 
 async function update_status(id, new_value) {
   const element = document.querySelector(`#assignment_${id}`);
+  const check_box = document.querySelector(`#published_${id}`);
 
   const url = `/assignments/${id}/update_status`;
   const headers = {
@@ -23,21 +24,24 @@ async function update_status(id, new_value) {
 
   await new Promise((resolve) => setTimeout(resolve, 2000));
 
-  const response = await fetch(url, {
-    method: "PATCH",
-    headers: headers,
-    body: JSON.stringify(params)
-  });
+  try {
+    const response = await fetch(url, {
+      method: "PATCH",
+      headers: headers,
+      body: JSON.stringify(params)
+    });
 
-  const json = await response.json();
+    const json = await response.json();
 
+    if (new_value) {
+      element.classList.add("published");
+    } else {
+      element.classList.remove("published");
+    };
+  } catch {
+    check_box.checked = !new_value;
+  }
   enableCheckBox(id);
-
-  if (new_value) {
-    element.classList.add("published");
-  } else {
-    element.classList.remove("published");
-  };
 };
 
 // Listeners
