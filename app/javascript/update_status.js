@@ -1,3 +1,13 @@
+function disableCheckBox(id) {
+  const element = document.getElementById(`published_${id}`);
+  element.setAttribute("disabled", "disabled");
+};
+
+function enableCheckBox(id) {
+  const element = document.getElementById(`published_${id}`);
+  element.removeAttribute("disabled");
+};
+
 async function update_status(id, new_value) {
   const element = document.querySelector(`#assignment_${id}`);
 
@@ -9,6 +19,10 @@ async function update_status(id, new_value) {
     published: new_value
   }
 
+  disableCheckBox(id);
+
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+
   const response = await fetch(url, {
     method: "PATCH",
     headers: headers,
@@ -16,6 +30,8 @@ async function update_status(id, new_value) {
   });
 
   const json = await response.json();
+
+  enableCheckBox(id);
 
   if (new_value) {
     element.classList.add("published");
