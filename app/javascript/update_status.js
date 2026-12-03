@@ -48,3 +48,12 @@ document.addEventListener("click", (event) => {
   };
 });
 
+document.addEventListener("change", (event) => {
+  if (event.target.classList.contains("publish-check-box")) {
+    const check_box = event.target;
+    const id = check_box.id.match(/\d+/)[0];
+
+    console.log(id);
+    update_status(id, check_box.checked);
+  };
+});
