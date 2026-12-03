@@ -11,6 +11,8 @@ function enableCheckBox(id) {
 async function update_status(id, new_value) {
   const element = document.querySelector(`#assignment_${id}`);
   const check_box = document.querySelector(`#published_${id}`);
+  const error_container = document.getElementById("publish-check-box-errors");
+  const error_message = "A network error occured. Please try again.";
 
   const url = `/assignments/${id}/update_status`;
   const headers = {
@@ -38,8 +40,11 @@ async function update_status(id, new_value) {
     } else {
       element.classList.remove("published");
     };
+
+    error_container.innerHTML = "";
   } catch {
     check_box.checked = !new_value;
+    error_container.innerHTML = error_message;
   }
   enableCheckBox(id);
 };
