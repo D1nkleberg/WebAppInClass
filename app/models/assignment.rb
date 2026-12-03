@@ -9,8 +9,12 @@ class Assignment < ApplicationRecord
   private
 
   def set_sort_order
-    max = course.assignments.pluck(:sort_index).max
-    self.sort_index = max + 1
+    if course.assignments.count > 0
+      max = course.assignments.pluck(:sort_index).max
+      self.sort_index = max + 1
+    else
+      self.sort_index = 0
+    end
   end
 
 end
