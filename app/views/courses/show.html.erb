@@ -1,6 +1,18 @@
-<p style="color: green"><%= notice %></p>
+<h1><%= @course.name %></h1>
 
-<%= render @course %>
+<% if @course.logo.attached? %>
+  <%= image_tag @course.logo %>
+<% end %>
+
+<h2>Department</h2>
+<%= link_to @course.department.name, department_path(@course) %>
+
+<h2>Syllabus</h2>
+<% if @course.syllabus.attached? %>
+  <%= link_to @course.syllabus.filename, rails_blob_path(@course.syllabus) %></p>
+<% else %>
+  (None)
+<% end %>
 
 <div>
   <%= link_to "Edit this course", edit_course_path(@course) %> |
