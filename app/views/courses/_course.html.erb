@@ -1,20 +1,25 @@
-<div id="<%= dom_id course %>">
-  <div>
-    <strong>Name:</strong>
-    <%= course.name %>
-  </div>
-
-  <div>
-    <%= image_tag(course.logo) if course.logo.attached? %>
-  </div>
-
-  <div>
-    <strong>Department:</strong>
-    <%= link_to course.department.name, department_path(course.department) %>
-
-    <% if course.department.cool? %>
-      <p>YES!!!!</p>
+<tr id="<%= dom_id course %>">
+  <td>
+    <% if course.logo.attached? %>
+      <%= image_tag course.logo.variant(resize_to_limit: [100, 100]) %>
     <% end %>
-  </div>
+  </td>
+  <td>
+    <%= course.name %>
+    <div>
+      <%= link_to "View Course", course_path(course) %> |
+      <%= link_to "View Assignments", course_assignments_path(course) %>
+    </div>
+  </td>
 
-</div>
+  <td>
+    <%= course.department.name %>
+    <% if course.department.cool? %>
+      (YES!!!!)
+    <% end %>
+  </td>
+
+  <td>
+    <%= course.assignments.count %>
+  </td>
+</tr>

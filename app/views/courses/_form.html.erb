@@ -26,9 +26,22 @@
     <%= form.file_field :syllabus, :class => "form-control" %>
   </div>
 
+
   <div class="mb-3">
-    <%= form.label :logo, :class => "form-label" %>
+    <div>
+      <%= form.label :logo, :class => "form-label" %>
+    </div>
+
+    <% if course.logo.attached? %>
+      <%= image_tag course.logo.variant(resize_to_limit: [100, 100]) %>
+      <p>(Current Image)</p>
+    <% end %>
+
     <%= form.file_field :logo, :class => "form-control" %>
+
+    <% if course.logo.attached? %>
+      <p class="form-text">Select a new file to replace the existing image</p>
+    <% end %>
   </div>
 
   <div>
