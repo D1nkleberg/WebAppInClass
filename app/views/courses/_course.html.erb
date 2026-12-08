@@ -4,11 +4,7 @@
   </td>
 
   <td>
-    <%= course.name %>
-    <div>
-      <%= link_to "View Course", course_path(course) %> |
-      <%= link_to "View Assignments", course_assignments_path(course) %>
-    </div>
+    <%= link_to course.name, course_path(course) %>
   </td>
 
   <td>

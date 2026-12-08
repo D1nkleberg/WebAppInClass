@@ -1,3 +1,10 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="<%= courses_path %>">Courses</a></li>
+    <li class="breadcrumb-item active" aria-current="page"><%= @course.name %></li>
+  </ol>
+</nav>
+
 <h1><%= @course.name %></h1>
 
 <% if @course.logo.attached? %>
@@ -14,9 +21,11 @@
   (None)
 <% end %>
 
+<h2>Assignments</h2>
+Count: <%= @course.assignments.count %> - <%= link_to "View Assignments", course_assignments_path(@course) %>
+
+<h2>Actions</h2>
 <div>
   <%= link_to "Edit this course", edit_course_path(@course) %> |
-  <%= link_to "Back to courses", courses_path %>
-
   <%= button_to "Destroy this course", @course, method: :delete %>
 </div>

@@ -2,6 +2,14 @@
 
 <% content_for :title, "Assignments" %>
 
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="<%= courses_path %>">Courses</a></li>
+    <li class="breadcrumb-item"><%= link_to @course.name, course_path(@course) %></li>
+    <li class="breadcrumb-item active" aria-current="page">Assignments</li>
+  </ol>
+</nav>
+
 <h1><%= @course.name %> Assignments</h1>
 
 <div id="publish-check-box-errors">
