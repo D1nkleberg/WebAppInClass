@@ -7,12 +7,13 @@
 <table class="table table-striped">
   <thead>
     <tr>
+      <th>Logo</th>
       <th>Name</th>
       <th>Department</th>
       <th>Assignments</th>
     </tr>
   </thead>
-  <tbody id="course">
+  <tbody id="courses">
     <% @courses.each do |course| %>
       <%= render course %>
     <% end %>

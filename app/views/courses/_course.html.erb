@@ -1,9 +1,8 @@
 <tr id="<%= dom_id course %>">
-  <td>
-    <% if course.logo.attached? %>
-      <%= image_tag course.logo.variant(resize_to_limit: [100, 100]) %>
-    <% end %>
+  <td class="image-cell">
+    <%= logo_or_default_image(course) %>
   </td>
+
   <td>
     <%= course.name %>
     <div>

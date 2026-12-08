@@ -42,3 +42,18 @@ legend {
     }
   }
 }
+
+#courses {
+  .image-cell {
+    text-align: center;
+  }
+  img {
+    width: 5rem;
+  }
+  img.default-image {
+    width: 2.5rem;
+  }
+  i {
+    font-size: 2.5rem;
+  }
+}
